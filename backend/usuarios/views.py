@@ -1,3 +1,6 @@
-from django.shortcuts import render
+from django.http import JsonResponse
+from .models import Usuario
 
-# Create your views here.
+def listar_usuarios(request):
+    usuarios = Usuario.objects.all().values('id','nome', 'email', 'data_cadastro')
+    return JsonResponse(list(usuarios), safe=False)

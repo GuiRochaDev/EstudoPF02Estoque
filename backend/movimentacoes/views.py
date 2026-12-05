@@ -1,3 +1,13 @@
-from django.shortcuts import render
+from django.http import JsonResponse
+from .models import Movimentacao
 
-# Create your views here.
+def listar_movimentacoes(request):
+    movimentacoes = Movimentacao.objects.all().values(
+        'id',
+        'tipo',
+        'quant_produto',
+        'data_movimentacao',
+        'usuario_id',
+        'produto_id',
+    )
+    return JsonResponse(list(movimentacoes), safe=False)
